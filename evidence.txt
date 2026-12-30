@@ -1,0 +1,38 @@
+ENGINEERING PROOF LAB — EVIDENCE NOTES
+Suhaina Banu S | Portfolio prototype evidence | 30 December 2026
+
+DEPLOYGUARD
+Fresh test run on Node.js 24.24.0, using the supplied ReleaseLab/DeployGuard/tests.mjs.
+The checked code implements sample JSON response shape comparison, nearest-rank p95 and error-rate metrics, input validation and SQLite result retention, and a controlled replay. The HTML portfolio's contract sandbox is a browser implementation of the central shape-comparison idea, not a continuous production monitoring service.
+
+COMMAND: node --test DeployGuard/tests.mjs
+✔ a rename is a removal plus an addition (12.663129ms)
+✔ additions are compatible (3.23699ms)
+✔ unequal primitive values with the same type are allowed (0.355411ms)
+✔ type mismatch in any array element (0.42472ms)
+✔ empty array requests review (4.985171ms)
+✔ null is distinct from objects (0.354399ms)
+✔ upper percentile uses nearest rank (0.460686ms)
+✔ 4xx responses do not count as 5xx (0.431022ms)
+✔ at-limit measurements pass (4.683445ms)
+✔ slow requests and high error rates are blocked separately (3.866209ms)
+✔ bad observation input is rejected (0.719778ms)
+✔ reports avoid interpreting field names as markup (1.175576ms)
+✔ SQLite stores the result without raw example values (4.806203ms)
+✔ controlled replay is isolated and reversible (9.957333ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 273.596778
+
+SLOTWISE
+Historical project evidence (prior integration test): 100 concurrent HTTP booking requests for one available seat, 1 confirmed and 99 waitlisted. Test source includes queue-order/reopen checks. The file-backed Java ledger serializes reservations inside one Java process; it does not establish distributed concurrency guarantees.
+The historical Java test was not rerun on 30 December because the available environment has Java runtime but not javac. The portfolio race panel is a deterministic educational replay/simulation, not an invocation of the Java backend or a production load test.
+
+INTERPRETATION
+These are project prototype tests and simulated examples; no production uptime, commercial adoption, security certification, or real-world performance is asserted. Inspect the portfolio source code at:
+https://github.com/suhainabanu/engineering-proof-lab
